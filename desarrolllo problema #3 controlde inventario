@@ -1,0 +1,54 @@
+#Nombre:Luis Fernando Luna
+#Grupo:203022_689
+#Programa: Fundamentos de programacion
+#Centro: ECBTI
+#Hacer una matriz de inventario de articulos con el siguiente formato problema # 3:
+#[Codigo de articulo, nombre articulo, stock actual, stock minimo requerido]
+
+
+def calcular_pedido(cant_actual, cant_min):
+    if cant_actual < cant_min:
+        return cant_min - cant_actual
+    else:
+        return 0
+
+inventario_arts = [
+    {
+        "codigo": '001', "nombre_art": 'Salsas de tomate', "cant_actual": 1, "cant_min": 3
+    },
+    {
+        "codigo": '002', "nombre_art": 'Cepillos de dientes', "cant_actual": 2, "cant_min": 4
+    },
+    {
+        "codigo": '003', "nombre_art": 'borradores', "cant_actual": 15, "cant_min": 5
+    },
+    {
+        "codigo": '004', "nombre_art": 'Clips', "cant_actual": 50, "cant_min": 20
+    },
+    {
+        "codigo": '005', "nombre_art": 'Lapiceros', "cant_actual": 30, "cant_min": 10
+    }
+]
+
+state = True
+
+while (state):
+    for articulo in inventario_arts:
+        print ('\n\nCodigo de articulo: ', articulo['codigo'])
+        print ('Nombre del articulo: ', articulo['nombre_art'])
+        print ('Cantidad actual: ', articulo['cant_actual'])
+        print ('Cantidad minima requerida: ', articulo['cant_min'])
+
+        cantidad_a_pedir = calcular_pedido(articulo['cant_actual'], articulo['cant_min'])
+        if cantidad_a_pedir > 0:
+            print('La cantidad a pedir es: ', cantidad_a_pedir)
+        else:
+            print('No es necesario pedir mas articulos (Cantidad a pedir: 0)')
+    #Si el stock actual es mayor o igual al stock minimo, la cantidad a pedir va ser 0
+
+    print ('Quieres seguir surtiendo el inventario? Yes/No')
+    stateQuestion = input()
+    if (stateQuestion == 'Yes'): 
+        state = True
+    else:
+        state = False
